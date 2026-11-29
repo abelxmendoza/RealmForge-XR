@@ -9,6 +9,12 @@ Branch context: merge PR [#2](https://github.com/abelxmendoza/RealmForge-XR/pull
 - **Headset truth (Emiliano):** reliable AR on Quest 2, plane/mesh snap, grab scale-lock, anchors, tunnel/USB setup.
 - **Integration rule:** keep the miniature editor; use Emiliano’s patterns as the **room/table placement layer** for `WORLD_ROOT`. Do not collapse `/` into `/xr-test/`.
 
+## Real spaces and RobotForge integration
+
+The first milestone is a measured living-room twin that opens on desktop and in Quest VR. Use the existing Property scans GLB import and portable `.rfproperty` bundle. Align the scan with the floor and author walls and furniture as editable route obstacles.
+
+The next milestone is to import a versioned Omega1 from RobotForge. RealmForge owns environment editing and route preview. The planned shared scenario carries world and robot revisions, collision geometry, spawn and goal to RobotForge’s physics runner. Darkstar Robotics provides the project entry point and links results. See the [integration plan](https://github.com/abelxmendoza/RobotForge-Hackathon/blob/main/docs/superpowers/plans/2026-11-29-darkstar-robotics.md) and [capture plan](https://github.com/abelxmendoza/RobotForge-Hackathon/blob/main/docs/superpowers/plans/2026-11-29-realsense-lingbot-map.md).
+
 ## What we keep as-is
 
 | Keep | Why |

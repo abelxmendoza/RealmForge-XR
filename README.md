@@ -19,6 +19,10 @@ npm run build
 On the Quest 3S, open `https://<laptop-LAN-IP>:5173` in the Quest Browser, accept the self-signed
 certificate, choose **Launch editor**, then press **Enter XR** (AR preferred; small **VR** for headset-only).
 
+## Digital twin roadmap
+
+The first milestone is a measured living-room twin on desktop and in Quest VR. The [RealmForge roadmap](docs/plan.md#real-spaces-and-robotforge-integration) covers scanning, editing real spaces and bringing in robots from RobotForge.
+
 ## Environment variables
 
 Shared secrets live in `.env`, committed **encrypted** with [dotenvx](https://dotenvx.com).

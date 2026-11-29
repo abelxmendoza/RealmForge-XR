@@ -3,6 +3,12 @@
 Append-only diary of what we built. Newest entries at the top.
 Pair each entry with CHANGELOG (user-facing) and STATE (runtime) updates when state changes.
 
+### 2026-11-29 — Shared digital twin roadmap
+
+- **Did:** Linked the living-room and Omega1 integration plans from the README and roadmap.
+- **Follow-ups:** Pilot the living-room import through Property scans on desktop and Quest, then prove the versioned RobotForge handoff.
+- **Verified:** Documentation only.
+
 ## Template
 
 ```
