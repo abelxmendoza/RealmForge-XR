@@ -107,7 +107,7 @@ function enterLabel(id: LandingWorldId) {
 }
 
 export default function LandingPage() {
-  const [world, setWorld] = useState<LandingWorldId>('empty-event-venue')
+  const [world, setWorld] = useState<LandingWorldId>('warehouse')
   const selected = LANDING_TEMPLATES.find((item) => item.id === world)!
   const [demoOpen, setDemoOpen] = useState(() => window.location.hash === DEMO_HASH)
   const openDemo = () => setDemoOpen(true)
@@ -130,9 +130,9 @@ export default function LandingPage() {
         <div className="rf-shell rf-nav">
           <Brand />
           <nav aria-label="Main navigation">
-            <a href="#vision">Robotics vision</a>
-            <a href="#worlds">The worlds</a>
-            <a href="#scans">Import scans</a>
+            <a href="#scans">Real-to-sim</a>
+            <a href="#vision">Robot training</a>
+            <a href="#worlds">Templates</a>
             <a href="#technology">Technology & credits</a>
             <a href={GITHUB} target="_blank" rel="noreferrer">
               GitHub <Arrow />
@@ -151,23 +151,23 @@ export default function LandingPage() {
         <section className="rf-shell rf-hero" aria-labelledby="hero-heading">
           <div className="rf-hero-copy">
             <p className="rf-eyebrow">
-              <span className="rf-dot" /> BUILD ENVIRONMENTS / SIMULATE ROBOT TASKS
+              <span className="rf-dot" /> REAL-TO-SIM / ROBOT MOVEMENT TRAINING
             </p>
             <h1 id="hero-heading">
-              Build worlds.
+              Scan reality.
               <br />
-              Step inside.
+              Simulate it.
               <br />
-              <span>Bring them to life.</span>
+              <span>Train robots to move.</span>
             </h1>
             <p className="rf-intro">
-              Build the world you imagine—or bring the real one into simulation.{' '}
+              RealmForge turns real rooms, workshops and test areas into simulation environments for training robot movement.{' '}
               <br />
-              Start from a blank world and build in desktop or VR, or scan a real environment and import it. Plan from the tabletop, step inside at life size, and edit the same world both ways.
+              Scan a space with your phone, import the mesh, mark what the robot must avoid, then plan and replay routes. Edit the same world on a desktop tabletop or inside VR at life size.
             </p>
             <div className="rf-hero-actions">
-              <a className="rf-button" href={workflowHref('build')}>Build a world <Arrow /></a>
-              <a className="rf-button rf-button-ghost" href={workflowHref('scan')}>Import a real space <Arrow /></a>
+              <a className="rf-button" href={workflowHref('scan')}>Import a real space <Arrow /></a>
+              <a className="rf-button rf-button-ghost" href={workflowHref('build')}>Build from scratch <Arrow /></a>
               <button className="rf-button rf-button-ghost rf-demo-launch" onClick={openDemo}>
                 <i aria-hidden="true">▶</i> Watch the VR demo
               </button>
@@ -180,8 +180,8 @@ export default function LandingPage() {
                 ⌘
               </span>
               <span>
-                Start on desktop. Step into XR.
-                <small>Worldbuilding, motion and simulation in one creative space.</small>
+                Real world in. Robot-ready sim out.
+                <small>Capture, simulate and test robot movement in one browser workspace, on desktop or in XR.</small>
               </span>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function LandingPage() {
             </div>
             <WorldDiorama world={world} />
             <div className="rf-model-tag">
-              <span className="rf-dot" /> BUILD. STAGE. SIMULATE.
+              <span className="rf-dot" /> SCAN. SIMULATE. TRAIN.
             </div>
             <div className="rf-world-picker" aria-label="Preview an environment">
               {LANDING_TEMPLATES.map((item) => (
@@ -215,49 +215,83 @@ export default function LandingPage() {
         <div className="rf-capability-strip">
           <div className="rf-shell">
             <span>
-              <i>01</i> BUILD WORLDS
+              <i>01</i> CAPTURE REAL SPACES
             </span>
             <span>
-              <i>02</i> HUMAN MOTION
+              <i>02</i> SIM-READY WORLDS
             </span>
             <span>
-              <i>03</i> ROBOT SIMULATION
+              <i>03</i> ROBOT NAVIGATION
             </span>
             <span>
-              <i>04</i> ART + IMMERSIVE XR
+              <i>04</i> MOVEMENT TRAINING
             </span>
           </div>
         </div>
 
         <section className="rf-shell rf-technology" aria-labelledby="starting-heading">
           <div className="rf-section-heading">
-            <div><p className="rf-eyebrow">TWO STARTING POINTS. ONE EDITABLE WORLD.</p><h2 id="starting-heading">Imagine it.<br />Or bring it with you.</h2></div>
-            <p>Design a future workspace or recreate one that already exists.<br />Both paths lead to the same tabletop and immersive editor.</p>
+            <div><p className="rf-eyebrow">START WITH REALITY. OR START FROM SCRATCH.</p><h2 id="starting-heading">Bring the real space.<br />Or design the next one.</h2></div>
+            <p>Recreate the room a robot will actually work in, or design a workspace that does not exist yet.<br />Both paths lead to the same simulation, tabletop and immersive editor.</p>
           </div>
           <div className="rf-usecase-grid">
+            <a className="rf-credit-card" href={workflowHref('scan')}>
+              <span className="rf-credit-label">01 / REAL WORLD → SIMULATED WORLD</span>
+              <h3>Bring in a real space.</h3>
+              <p>Capture an environment in Scaniverse, export mesh GLB sections, then import and align them. Add editable objects, solid obstacles and robot routes around the scan, so training starts in the room the robot will really face.</p>
+              <span className="rf-credit-action">Open scan import <Arrow /></span>
+            </a>
             <a className="rf-credit-card" href={workflowHref('build')}>
-              <span className="rf-credit-label">01 / BUILD FROM YOUR IDEAS</span>
-              <h3>Build a realm.</h3>
+              <span className="rf-credit-label">02 / BUILD FROM SCRATCH</span>
+              <h3>Design a workspace.</h3>
               <p>Open a blank world, arrange catalog objects, draw walls and plan routes. Use the desktop editor or enter VR to build from above and within.</p>
               <span className="rf-credit-action">Start a blank world <Arrow /></span>
             </a>
-            <a className="rf-credit-card" href={workflowHref('scan')}>
-              <span className="rf-credit-label">02 / REAL WORLD → SIMULATED WORLD</span>
-              <h3>Bring in a real space.</h3>
-              <p>Capture an environment in Scaniverse, export mesh GLB sections, then import and align them. Add editable objects, solid obstacles and task routes around the scan.</p>
-              <span className="rf-credit-action">Open scan import <Arrow /></span>
-            </a>
           </div>
-          <p className="rf-credit-note">Scanning happens in Scaniverse. Imported geometry is a visual starting point; movable objects, navigation obstacles, physical properties and robot-learning tasks still need to be defined. Autonomous policy training is a future goal.</p>
+          <p className="rf-credit-note">Scanning happens in Scaniverse. Scanned walls and furniture become robot obstacles automatically; doorways stay open. Physical properties and robot-learning tasks still need to be defined, and autonomous policy training is a future goal.</p>
+        </section>
+
+        <section id="scans" className="rf-shell rf-events" aria-labelledby="scans-heading">
+          <div className="rf-section-heading">
+            <div>
+              <p className="rf-eyebrow">REAL-TO-SIM / HOW IT WORKS</p>
+              <h2 id="scans-heading">Start with reality.<br />Turn it into a training ground.</h2>
+            </div>
+            <p>Capture real environments in Scaniverse and import their polygon meshes into RealmForge.<br />Assemble the space, mark what the robot must avoid, then plan and test its movement on a tabletop or from inside VR.</p>
+          </div>
+          <div className="rf-event-steps" aria-label="Property scan workflow">
+            <article>
+              <span>01 / CAPTURE</span>
+              <h3>Scan a section</h3>
+              <p>Capture overlapping rooms or outdoor areas in Scaniverse. Export polygon mesh GLB files; Gaussian splats are not supported.</p>
+            </article>
+            <article>
+              <span>02 / ASSEMBLE</span>
+              <h3>Make it your property</h3>
+              <p>Open Build → Property scans → Add scans (.glb). Name each section, align it manually and calibrate scale with a known distance. Set floor elevations and hide or solo sections.</p>
+            </article>
+            <article>
+              <span>03 / EXPLORE</span>
+              <h3>Simulate robot movement</h3>
+              <p>Scanned walls and furniture turn into obstacles (red floor tiles). Add checkpoints, start the robot and watch it plan around the real room. Step into XR to inspect it at life size, or export a property bundle to open it on another device.</p>
+            </article>
+          </div>
+          <div className="rf-hero-actions">
+            <a className="rf-button" href={workflowHref('scan')}>Open scan import <Arrow /></a>
+            <a className="rf-text-link" href={`${GITHUB}/blob/main/docs/property-scans.md`} target="_blank" rel="noreferrer">Read the scan guide <Arrow /></a>
+          </div>
+          <p className="rf-event-note">
+            Capture happens in Scaniverse; RealmForge imports the meshes. Alignment is manual. Files stay on your device unless you export and transfer them. Headset file import exits immersive mode. Scanned surfaces between 15 cm and 1.6 m above the floor become blocked cells on the robot’s 0.5 m navigation grid, and each section can be switched to visual-only. Stairs, multi-floor and terrain navigation are not implemented. Gaussian splats are not supported; export mesh GLB. Physical Quest and real Scaniverse-file validation remain ongoing.
+          </p>
         </section>
 
         <section id="vision" className="rf-shell rf-technology" aria-labelledby="vision-heading">
           <div className="rf-section-heading">
             <div>
-              <p className="rf-eyebrow">ONE WORLD. MANY POSSIBILITIES.</p>
-              <h2 id="vision-heading">Build the workspace.<br />Test the task.</h2>
+              <p className="rf-eyebrow">FROM REAL ROOMS TO ROBOT TRAINING</p>
+              <h2 id="vision-heading">Mirror the space.<br />Train the movement.</h2>
             </div>
-            <p>A robotics simulation and task-building sandbox, working toward human demonstrations and autonomous robot learning. The next milestone: one robot visiting inspection checkpoints in a simplified data-center test area.</p>
+            <p>A real-to-sim workspace for robot movement: recreate the environment, test routes against real obstacles, and work toward human demonstrations and autonomous robot learning. The next milestone: one robot visiting inspection checkpoints in a simplified data-center test area.</p>
           </div>
           <div className="rf-usecase-grid">
             <article className="rf-credit-card">
@@ -287,33 +321,33 @@ export default function LandingPage() {
           </div>
           <div className="rf-training-vision" aria-labelledby="training-heading">
             <p className="rf-eyebrow">THE ROBOTICS ROADMAP / FUTURE GOAL</p>
-            <h3 id="training-heading">A world to build in.<br />A world robots can learn in.</h3>
+            <h3 id="training-heading">A copy of the real world.<br />A place robots can learn to move.</h3>
             <p>Create the environment, show the task through camera-based human motion, with optional suit input later, and eventually train robots to work autonomously within it. Evaluate their behavior in simulation before considering transfer to physical hardware.</p>
             <ol className="rf-training-steps" aria-label="Robot learning roadmap">
-              <li><strong>01 / Build</strong><span>Shape the world, obstacles and task environment.</span></li>
+              <li><strong>01 / Capture</strong><span>Scan the real space, or build it, and define obstacles and the task environment.</span></li>
               <li><strong>02 / Demonstrate</strong><span>Estimate visible human motion from RGB-D camera input; record task demonstrations once implemented.</span></li>
               <li><strong>03 / Train</strong><span>Connect a robot-learning system to learn autonomous task behavior.</span></li>
               <li><strong>04 / Evaluate</strong><span>Measure task success, failures and behavior across simulated scenarios.</span></li>
             </ol>
             <p className="rf-credit-note">This is the intended development path. Demonstration recording, policy training and autonomous task evaluation are not implemented yet. Physical-world transfer would require separate validation.</p>
           </div>
-          <p className="rf-credit-note">RealmForge is an evolving prototype. Autonomous policy training remains a future goal. Art, film and gaming are possible later applications; robotics workspaces are the current focus.</p>
+          <p className="rf-credit-note">RealmForge is an evolving prototype. Autonomous policy training remains a future goal. The current focus is real-to-sim environments for training robot movement. Event layout, art, film and gaming are secondary uses.</p>
         </section>
 
         <section id="worlds" className="rf-shell rf-worlds" aria-labelledby="worlds-heading">
           <div className="rf-section-heading">
             <div>
-              <p className="rf-eyebrow">A WORLD OF STARTING POINTS</p>
+              <p className="rf-eyebrow">NO SCAN YET? START FROM A TEMPLATE</p>
               <h2 id="worlds-heading">
-                Where will you
+                Sim-ready
                 <br />
-                take it?
+                starting points.
               </h2>
             </div>
             <p>
-              A city. A new frontier. A warehouse or a factory in motion.
+              A warehouse, a factory floor, a city block, an outpost.
               <br />
-              Start with a template, then make it yours.
+              Start with a template robot environment, then make it yours.
             </p>
           </div>
           <div className="rf-world-cards">
@@ -326,46 +360,12 @@ export default function LandingPage() {
           </a>
         </section>
 
-        <section id="scans" className="rf-shell rf-events" aria-labelledby="scans-heading">
-          <div className="rf-section-heading">
-            <div>
-              <p className="rf-eyebrow">NEW / REAL-WORLD PROPERTY SCANS</p>
-              <h2 id="scans-heading">Scan the real world.<br />Build its simulated workspace.</h2>
-            </div>
-            <p>Capture real environments in Scaniverse and import their polygon meshes into RealmForge.<br />Assemble the space, add simulation objects, then edit it on a tabletop or from inside VR.</p>
-          </div>
-          <div className="rf-event-steps" aria-label="Property scan workflow">
-            <article>
-              <span>01 / CAPTURE</span>
-              <h3>Scan a section</h3>
-              <p>Capture overlapping rooms or outdoor areas in Scaniverse. Export polygon mesh GLB files; Gaussian splats are not supported.</p>
-            </article>
-            <article>
-              <span>02 / ASSEMBLE</span>
-              <h3>Make it your property</h3>
-              <p>Open Build → Property scans → Add scans (.glb). Name each section, align it manually and calibrate scale with a known distance. Set floor elevations and hide or solo sections.</p>
-            </article>
-            <article>
-              <span>03 / EXPLORE</span>
-              <h3>Take it into XR</h3>
-              <p>Use shared web and headset controls for alignment, opacity and ceiling cuts. Export a property bundle with the original meshes to open it on another device.</p>
-            </article>
-          </div>
-          <div className="rf-hero-actions">
-            <a className="rf-button" href={workflowHref('scan')}>Open scan import <Arrow /></a>
-            <a className="rf-text-link" href={`${GITHUB}/blob/main/docs/property-scans.md`} target="_blank" rel="noreferrer">Read the scan guide <Arrow /></a>
-          </div>
-          <p className="rf-event-note">
-            Capture happens in Scaniverse; RealmForge imports the meshes. Alignment is manual. Files stay on your device unless you export and transfer them. Headset file import exits immersive mode. Imported meshes provide visual geometry; robot navigation still uses the flat plane and explicitly placed solid objects. Automatic scan-to-collision conversion, stairs and terrain navigation are not implemented. Physical Quest and real Scaniverse-file validation remain ongoing.
-          </p>
-        </section>
-
         <section id="events" className="rf-shell rf-events" aria-labelledby="events-heading">
           <div className="rf-section-heading">
             <div>
-              <p className="rf-eyebrow">A WORLDBUILDING EXAMPLE / EVENTS & VENUES</p>
+              <p className="rf-eyebrow">ANOTHER USE / EVENTS & VENUES</p>
               <h2 id="events-heading">
-                One way to use it.
+                Same engine.
                 <br />
                 Stage an event.
               </h2>
@@ -429,7 +429,7 @@ export default function LandingPage() {
                 </h2>
               </div>
               <p>
-                Make a place, then put it to the test.
+                Bring in a place, then put robots to the test.
                 <br />
                 Import real spaces, build robot workspaces and try the current navigation sandbox.
               </p>
@@ -517,18 +517,18 @@ export default function LandingPage() {
 
         <section className="rf-shell rf-final">
           <img className="rf-final-mark rf-final-logo" src={BRAND.logoLarge} width="168" height="168" alt="" aria-hidden="true" />
-          <p className="rf-eyebrow">BUILD WORLDS. EXPLORE MOTION. CREATE WHAT’S NEXT.</p>
+          <p className="rf-eyebrow">SCAN REALITY. SIMULATE IT. TRAIN ROBOT MOVEMENT.</p>
           <h2>
-            Your next space
+            Your robot’s next
             <br />
-            starts here.
+            training ground starts here.
           </h2>
           <div className="rf-final-actions">
-            <a className="rf-button" href={editorHref('empty-event-venue')}>
-              Enter Empty Space <Arrow />
+            <a className="rf-button" href={workflowHref('scan')}>
+              Import a real space <Arrow />
             </a>
-            <a className="rf-button rf-button-ghost" href={editorHref('job-fair')}>
-              Open job fair <Arrow />
+            <a className="rf-button rf-button-ghost" href={editorHref('warehouse')}>
+              Open the warehouse <Arrow />
             </a>
             <InstallButton className="rf-button rf-button-ghost" hintClassName="rf-install-hint" />
           </div>
@@ -551,7 +551,7 @@ export default function LandingPage() {
       <footer className="rf-footer rf-shell">
         <div>
           <Brand />
-          <p>A robotics workspace sandbox for real-world scans, scene building and simulated tasks.</p>
+          <p>Real-to-sim environments for training robot movement: scan a real space, simulate it, test how robots move through it.</p>
         </div>
         <div>
           <a href={GITHUB} target="_blank" rel="noreferrer">
