@@ -18,6 +18,15 @@ const TECHNOLOGY_CREDITS = [
   { name: 'Intel RealSense / RealSense', label: 'PLANNED CAMERA-BASED MOTION INPUT', detail: 'Our available RealSense depth camera is the planned starting point for pose-based demonstrations. Pose tracking and the RealmForge bridge still need implementation and validation.', href: 'https://www.realsenseai.com/stereo-depth-cameras/', logo: 'realsense.webp', action: 'Explore depth cameras', color: '#62c8d0' },
 ] as const
 
+const ROBOTICS_STACK = [
+  { step: 'CAPTURE', name: 'Jetson RealSense Perception', detail: 'RGB-D capture, point clouds and occupancy maps from a RealSense D455 on a Jetson Orin Nano.', href: 'https://github.com/abelxmendoza/Jetson-RealSense-Perception', action: 'See the code' },
+  { step: 'REAL-TO-SIM', name: 'RealmForge XR', detail: 'Turns the scanned room into an editable sim world where scanned walls and furniture block the robot. You are here.', href: '#scans', action: 'How it works' },
+  { step: 'DEMONSTRATE', name: 'Bench-Capture', detail: 'Multi-camera human task capture, synchronization and demonstration validation.', href: 'https://github.com/abelxmendoza/Bench-Capture', action: 'See the code' },
+  { step: 'VERIFY THE TWIN', name: 'PX4 / ROS 2 Autonomy', detail: 'Real room to verified rover simulation: tape-measured ground truth, reconstruction error and a Gazebo twin.', href: 'https://github.com/abelxmendoza/PX4-Autonomous-Missions', action: 'See the code' },
+  { step: 'EVALUATE', name: 'RobotForge', detail: 'An acceptance gate for robot models: a digital twin graded in headless Gazebo against locked PASS/FAIL thresholds.', href: 'https://robot-forge-hackathon.vercel.app/', action: 'Open RobotForge' },
+  { step: 'RUN + DEPLOY', name: 'Darkstar Robotics + Omega-1', detail: 'A macOS control center for validated ROS 2 + Gazebo environments, and Omega-1, the Raspberry Pi robot the work is headed for.', href: 'https://abelxmendoza.github.io/HangarBay/', action: 'Meet Darkstar' },
+] as const
+
 function Arrow() {
   return <span aria-hidden="true">↗</span>
 }
@@ -133,7 +142,8 @@ export default function LandingPage() {
             <a href="#scans">Real-to-sim</a>
             <a href="#vision">Robot training</a>
             <a href="#worlds">Templates</a>
-            <a href="#technology">Technology & credits</a>
+            <a href="#stack-heading">Robotics stack</a>
+            <a href="#technology">Credits</a>
             <a href={GITHUB} target="_blank" rel="noreferrer">
               GitHub <Arrow />
             </a>
@@ -330,6 +340,27 @@ export default function LandingPage() {
               <li><strong>04 / Evaluate</strong><span>Measure task success, failures and behavior across simulated scenarios.</span></li>
             </ol>
             <p className="rf-credit-note">This is the intended development path. Demonstration recording, policy training and autonomous task evaluation are not implemented yet. Physical-world transfer would require separate validation.</p>
+          </div>
+          <div className="rf-stack" aria-labelledby="stack-heading">
+            <p className="rf-eyebrow">PART OF THE DARKSTAR ROBOTICS STACK</p>
+            <h3 id="stack-heading">One pipeline.<br />From the real room to a robot that moves.</h3>
+            <p>RealmForge is the environment step in a set of open robotics tools: capture the space, rebuild it in simulation, record demonstrations, then grade the robot before it touches hardware.</p>
+            <ol className="rf-stack-grid">
+              {ROBOTICS_STACK.map((item, i) => {
+                const external = item.href.startsWith('http')
+                return (
+                  <li key={item.name}>
+                    <a className={`rf-credit-card${item.name === 'RealmForge XR' ? ' rf-stack-here' : ''}`} href={item.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                      <span className="rf-credit-label">{String(i + 1).padStart(2, '0')} / {item.step}</span>
+                      <h3>{item.name}</h3>
+                      <p>{item.detail}</p>
+                      <span className="rf-credit-action">{item.action} <Arrow /></span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ol>
+            <p className="rf-credit-note">Each project works on its own today. Handing a RealmForge world and robot to RobotForge's physics runner is planned, not yet built.</p>
           </div>
           <p className="rf-credit-note">RealmForge is an evolving prototype. Autonomous policy training remains a future goal. The current focus is real-to-sim environments for training robot movement. Event layout, art, film and gaming are secondary uses.</p>
         </section>
