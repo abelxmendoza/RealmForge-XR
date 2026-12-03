@@ -230,6 +230,7 @@ function parseScan(v: unknown, warnings: string[]): ScanSettings | undefined {
     visible: s.visible!,
     cutHeight: finite(s.cutHeight) ? Math.min(60, Math.max(0.1, s.cutHeight)) : null,
     ...(typeof s.level === 'string' ? { level: s.level.trim().slice(0, 60) } : {}),
+    ...(typeof s.blocksNav === 'boolean' ? { blocksNav: s.blocksNav } : {}),
   }
 }
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))

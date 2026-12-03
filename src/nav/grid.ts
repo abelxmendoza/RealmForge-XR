@@ -31,7 +31,7 @@ export const isBlocked = (g: Grid, i: number, j: number) => !inBounds(g, i, j) |
  */
 export function buildGrid(
   objects: Iterable<WorldObject>,
-  opts: { size?: number; cell?: number; half?: number; inflate?: number } = {},
+  opts: { size?: number; cell?: number; half?: number; inflate?: number; blocked?: ArrayLike<number> } = {},
 ): Grid {
   const size = opts.size ?? GRID_SIZE
   const cell = opts.cell ?? WORLD.cell
@@ -62,6 +62,11 @@ export function buildGrid(
         if (Math.abs(lx) <= hx && Math.abs(lz) <= hz) cells[j * size + i] = 1
       }
     }
+  }
+  // Extra cells already rasterised elsewhere, e.g. real walls from a room scan.
+  if (opts.blocked) for (let k = 0; k < opts.blocked.length; k++) {
+    const idx = opts.blocked[k]
+    if (idx >= 0 && idx < cells.length) cells[idx] = 1
   }
   return grid
 }

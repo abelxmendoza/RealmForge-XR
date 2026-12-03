@@ -1,12 +1,43 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Line } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { worldRootRef } from '../scene/worldRoot'
-import { disposeScanModel, loadScanModel } from './importScan'
+import { disposeScanModel, extractTriangles, loadScanModel } from './importScan'
+import { setScanTriangles, useScanNav } from './scanNav'
+import { GRID_SIZE, WORLD } from '../world/types'
 import { addMeasurePoint, scanPosition, setScanStatus, useScan, type ScanSettings } from './store'
 
 const noRaycast = () => {}
+/** Triangles sampled per section for robot obstacles; enough for walls and furniture, light on headsets. */
+const NAV_SAMPLE_TRIANGLES = 150_000
+const MAX_OVERLAY_TILES = 6400
+
+/** Floor tiles showing where the real room blocks the robot, so users can see what it will avoid. */
+function ScanNavOverlay() {
+  const cells = useScanNav((s) => s.cells)
+  const ref = useRef<THREE.InstancedMesh>(null)
+  const count = Math.min(cells.length, MAX_OVERLAY_TILES)
+  useLayoutEffect(() => {
+    const mesh = ref.current
+    if (!mesh) return
+    const m = new THREE.Matrix4()
+    for (let k = 0; k < count; k++) {
+      const idx = cells[k]
+      const i = idx % GRID_SIZE
+      const j = Math.floor(idx / GRID_SIZE)
+      m.makeTranslation(-WORLD.half + (i + 0.5) * WORLD.cell, 0.015, -WORLD.half + (j + 0.5) * WORLD.cell)
+      mesh.setMatrixAt(k, m)
+    }
+    mesh.count = count
+    mesh.instanceMatrix.needsUpdate = true
+  }, [cells, count])
+  if (!count) return null
+  return <instancedMesh key={MAX_OVERLAY_TILES} ref={ref} args={[undefined, undefined, MAX_OVERLAY_TILES]} raycast={noRaycast} renderOrder={5} frustumCulled={false}>
+    <boxGeometry args={[WORLD.cell * 0.9, 0.02, WORLD.cell * 0.9]} />
+    <meshBasicMaterial color="#e2574c" transparent opacity={0.35} depthWrite={false} />
+  </instancedMesh>
+}
 
 /** Each visible section owns its geometry/materials and clipping plane on both desktop and XR. */
 function Section({ scan }: { scan: ScanSettings }) {
@@ -33,10 +64,12 @@ function Section({ scan }: { scan: ScanSettings }) {
       if (cancelled) { if (root) disposeScanModel(root); return }
       if (!root) { setScanStatus('missing', 'This section’s file is missing on this device. Re-link it or open the property bundle.', scan.id); return }
       owned = root
+      // Sample the real room once, before it joins the scene, so the robot can walk around it.
+      setScanTriangles(scan.id, extractTriangles(root, NAV_SAMPLE_TRIANGLES))
       setModel(root)
       setScanStatus('ready', null, scan.id)
     }).catch((e: unknown) => { if (!cancelled) setScanStatus('error', e instanceof Error ? e.message : String(e), scan.id) })
-    return () => { cancelled = true; if (owned) disposeScanModel(owned) }
+    return () => { cancelled = true; if (owned) { setScanTriangles(scan.id, null); disposeScanModel(owned) } }
   }, [scan.id, revision])
 
   useEffect(() => {
@@ -82,6 +115,7 @@ export function ScanLayer() {
   const points = useScan((s) => s.measurePoints)
   return <group>
     {scans.filter((s) => s.visible).map((scan) => <Section key={scan.id} scan={scan} />)}
+    <ScanNavOverlay />
     {points.map((p, i) => <mesh key={i} position={p} renderOrder={20} raycast={noRaycast}>
       <sphereGeometry args={[0.08, 12, 8]} /><meshBasicMaterial color="#f0a46a" depthTest={false} />
     </mesh>)}

@@ -18,6 +18,8 @@ export interface ScanSettings {
   cutHeight: number | null
   /** Optional user label, e.g. Ground floor, Upstairs, or Outdoors. */
   level?: string
+  /** Real walls and furniture in this scan block the robot (off for scans saved before this existed). */
+  blocksNav?: boolean
 }
 
 export const MAX_PROPERTY_SCANS = 24

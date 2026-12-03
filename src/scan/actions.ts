@@ -55,6 +55,7 @@ export function scanControls(): ScanControl[] {
     { id: 'smaller', label: 'Scale −1%', run: () => scaleScan(1 / 1.01) },
     { id: 'larger', label: 'Scale +1%', run: () => scaleScan(1.01) },
     { id: 'visibility', label: scan?.visible ? 'Hide section' : 'Show section', active: scan?.visible, run: () => { if (scan) patchScan({ visible: !scan.visible }) } },
+    { id: 'nav', label: scan?.blocksNav ? 'Robot avoids scan' : 'Robot ignores scan', active: !!scan?.blocksNav, run: () => { if (scan) patchScan({ blocksNav: !scan.blocksNav }) } },
     { id: 'ceiling', label: scan?.cutHeight === null ? 'Cut ceiling' : 'Show ceiling', active: scan?.cutHeight !== null, run: () => { if (scan) patchScan({ cutHeight: scan.cutHeight === null ? DEFAULT_CUT : null }) } },
   ].map((control) => ({ ...control, disabled: !scan }))
 }

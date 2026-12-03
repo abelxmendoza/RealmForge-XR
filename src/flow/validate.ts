@@ -1,5 +1,6 @@
 import { planPath } from '../nav/astar'
 import { buildGrid, isBlocked, pathIsClear, worldToCell, type Grid } from '../nav/grid'
+import { scanBlockedCells } from '../scan/scanNav'
 import { navObstacles, WORLD, type Vec2, type WorldObject } from '../world/types'
 import type { PlannedRoute, RouteStatus, TrafficZone } from './types'
 
@@ -26,7 +27,7 @@ export function buildFlowGrid(
   zones: Iterable<TrafficZone>,
 ): Grid {
   const list = Array.isArray(objects) ? objects : Object.values(objects)
-  return buildGrid([...navObstacles(list), ...noGoObstacles(zones)])
+  return buildGrid([...navObstacles(list), ...noGoObstacles(zones)], { blocked: scanBlockedCells() })
 }
 
 /**

@@ -1,4 +1,5 @@
 import { useWorld } from '../world/store'
+import { scanBlockedCells, useScanNav } from '../scan/scanNav'
 import { navObstacles, type Vec2 } from '../world/types'
 import { planPath } from './astar'
 import { buildGrid, pathIsClear } from './grid'
@@ -16,7 +17,7 @@ export function remainingRoute(): Vec2[] {
 
 function replan(reason: 'geometry' | 'goal' | 'robot') {
   const world = useWorld.getState()
-  const grid = buildGrid(navObstacles(world.objects))
+  const grid = buildGrid(navObstacles(world.objects), { blocked: scanBlockedCells() })
   const nav = useNav.getState()
   const goal = world.goal
 
@@ -69,5 +70,7 @@ export function startNavigation() {
     } else if (s.geometryVersion !== prev.geometryVersion) replan('geometry')
     else if (s.goal !== prev.goal) replan('goal')
   })
+  // Real walls from a room scan count as geometry: moving or hiding the scan replans the robot.
+  useScanNav.subscribe((s, prev) => { if (s.version !== prev.version) replan('geometry') })
   replan('goal')
 }
