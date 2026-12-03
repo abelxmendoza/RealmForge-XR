@@ -248,7 +248,7 @@ export default function LandingPage() {
               <span className="rf-credit-action">Start a blank world <Arrow /></span>
             </a>
           </div>
-          <p className="rf-credit-note">Scanning happens in Scaniverse. Imported geometry is a visual starting point today; turning scanned walls and furniture into robot obstacles automatically is in progress. Physical properties and robot-learning tasks still need to be defined, and autonomous policy training is a future goal.</p>
+          <p className="rf-credit-note">Scanning happens in Scaniverse. Scanned walls and furniture become robot obstacles automatically; doorways stay open. Physical properties and robot-learning tasks still need to be defined, and autonomous policy training is a future goal.</p>
         </section>
 
         <section id="scans" className="rf-shell rf-events" aria-labelledby="scans-heading">
@@ -273,7 +273,7 @@ export default function LandingPage() {
             <article>
               <span>03 / EXPLORE</span>
               <h3>Simulate robot movement</h3>
-              <p>Place solid obstacles and checkpoints, start the robot and watch it plan around the room. Step into XR to inspect it at life size, or export a property bundle to open it on another device.</p>
+              <p>Scanned walls and furniture turn into obstacles (red floor tiles). Add checkpoints, start the robot and watch it plan around the real room. Step into XR to inspect it at life size, or export a property bundle to open it on another device.</p>
             </article>
           </div>
           <div className="rf-hero-actions">
@@ -281,7 +281,7 @@ export default function LandingPage() {
             <a className="rf-text-link" href={`${GITHUB}/blob/main/docs/property-scans.md`} target="_blank" rel="noreferrer">Read the scan guide <Arrow /></a>
           </div>
           <p className="rf-event-note">
-            Capture happens in Scaniverse; RealmForge imports the meshes. Alignment is manual. Files stay on your device unless you export and transfer them. Headset file import exits immersive mode. Imported meshes provide visual geometry; robot navigation currently uses the flat plane and explicitly placed solid objects. Automatic scan-to-obstacle conversion is in progress; stairs and terrain navigation are not implemented. Physical Quest and real Scaniverse-file validation remain ongoing.
+            Capture happens in Scaniverse; RealmForge imports the meshes. Alignment is manual. Files stay on your device unless you export and transfer them. Headset file import exits immersive mode. Scanned surfaces between 15 cm and 1.6 m above the floor become blocked cells on the robot’s 0.5 m navigation grid, and each section can be switched to visual-only. Stairs, multi-floor and terrain navigation are not implemented. Gaussian splats are not supported; export mesh GLB. Physical Quest and real Scaniverse-file validation remain ongoing.
           </p>
         </section>
 
