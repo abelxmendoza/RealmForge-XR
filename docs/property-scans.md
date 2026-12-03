@@ -13,6 +13,14 @@ Users are pointed to [Scaniverse](https://scaniverse.com) (free, iPhone and Andr
 5. Set floor elevation for upper rooms or lower outdoor ground. Ceiling cut is relative to each section's own floor elevation. Hide or solo sections to inspect interiors and reduce rendering load.
 6. Save the world as usual. Local saves and JSON preserve every section's metadata; original GLB files live in device-local IndexedDB.
 
+## Start with reality: the robot avoids the real room
+
+Newly imported sections have **Robot avoids this scan's walls and furniture** turned on (web panel checkbox; headset palette tile **Robot avoids scan**). While a section is visible, every surface between 15 cm and 1.6 m above its floor becomes blocked cells on the robot's 0.5 m occupancy grid, shown as red floor tiles. The robot, actors and route validation all replan around them, and they follow the section when it is moved, rotated, scaled or hidden. Rugs and floor noise sit below the band; ceilings, lights and door-frame tops sit above it, so doorways stay open. Sections from saves made before this feature stay visual-only until the toggle is turned on.
+
+- `src/scan/navFootprint.ts`: pure triangle → grid-cell rasteriser (same transform as the rendered section), with a two-sample minimum per cell to drop floaters.
+- `src/scan/scanNav.ts`: per-section triangle cache (150k-triangle sample taken when the renderer loads a visible section), merged blocked-cell list and version used by `buildGrid({ blocked })`.
+- Echo-3 (SpAItial) captures are metric, so the auto scale is usually right; export the mesh as GLB, not the SPZ/SOG splat.
+
 ## In the headset
 
 Open **Build → Property scans** in the floating control palette. Cycle the selected section, show/hide/solo, adjust position in metres, rotate 5°, adjust scale 1%, opacity, ceiling cut, and floor labels. Long lists paginate above the footer instead of overlapping it.
@@ -40,7 +48,7 @@ Missing local files block bundle export with a relink instruction. Re-link the o
 ## Boundaries and validation
 
 - Maximum 24 sections and 250 MB of mesh files per property. These are storage safeguards, not a guarantee of headset performance: file bytes are not GPU memory, and all triangles in visible meshes are drawn. Prefer small simplified meshes and hide unused sections. Analysis samples at most 300k triangles; that does not simplify the rendered model.
-- Property transforms can show elevated floors, but agent/navigation simulation remains on the existing flat 80 × 80 m plane. No stairs, terrain navigation, automatic room labels, automatic wall collision extraction, georeferencing, or survey accuracy is claimed. Add solid props to represent obstacles for navigation.
+- Property transforms can show elevated floors, but agent/navigation simulation remains on the existing flat 80 × 80 m plane. No stairs, terrain navigation, automatic room labels, georeferencing, or survey accuracy is claimed.
 - A transparent shadow ground replaces the opaque virtual board while scan sections are visible so their floor textures remain visible.
 - Automated tests use real generated GLB geometry for import, model loading, bundling/restoration, alignment, relinking, cancellation/truncation, world-change races, legacy migration, section limits, dirty tracking, and shared web/XR actions.
 - Physical Quest and real Scaniverse-file validation remain required. No browser automation surface was available for visual QA in this environment.

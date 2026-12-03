@@ -39,7 +39,7 @@ export function ScanPanel() {
   const distance = measurePoints.length === 2 ? Math.hypot(...([0, 1, 2] as const).map((i) => measurePoints[1][i] - measurePoints[0][i])) : null
   return <section className="scan-panel">
     <h3>Property scans</h3>
-    <p className="hint">Build a property room by room: kitchen, bathroom, living room, garage, front yard, and backyard. Export mesh GLBs from Scaniverse, then align each section here.</p>
+    <p className="hint">Start with reality, then build on top of it. Walk your room with a phone scanner (SpAItial Echo-3, Scaniverse, Polycam), export a mesh GLB, and drop it here. The robot treats the scanned walls and furniture as obstacles straight away.</p>
     {/* Open for first-time users (no scans yet); collapsed once a property has sections. */}
     <details className="scan-howto" open={scans.length === 0}>
       <summary>How to scan with Scaniverse</summary>
@@ -56,7 +56,15 @@ export function ScanPanel() {
         <li>Press <strong>Add scans (.glb)</strong> below, line rooms up at the shared doorway, then use <strong>Measure scale</strong> with a distance you know, like a door width. In the headset, open <strong>Files / names (exit XR)</strong> first.</li>
       </ol>
     </details>
-    <p className="hint">Scans are visual references. Trace solid walls for navigation. Raised floors are viewable, but agents currently navigate one flat ground plane.</p>
+    <details className="scan-howto">
+      <summary>Using SpAItial Echo-3</summary>
+      <ol>
+        <li>Capture the room in the <a href="https://spaitial.ai/blog/echo-3-release" target="_blank" rel="noopener noreferrer">SpAItial app</a> with one slow walk-through.</li>
+        <li>Export the <strong>mesh</strong> (not the SPZ/SOG splat) as a single <strong>.glb</strong>. Convert it to GLB first if your export is another mesh format.</li>
+        <li>Echo-3 reconstructions are metric, so the scale is usually right already. Check one door width with <strong>Measure scale</strong> anyway.</li>
+      </ol>
+    </details>
+    <p className="hint">Raised floors are viewable, but agents currently navigate one flat ground plane. Red floor tiles show where a scan blocks the robot.</p>
     <input ref={file} type="file" accept=".glb,model/gltf-binary" multiple hidden onChange={(e) => { const files = Array.from(e.target.files ?? []); e.target.value = ''; if (files.length) void choose(files) }} />
     <input ref={bundle} type="file" accept=".rfproperty" hidden onChange={(e) => {
       const f = e.target.files?.[0]; e.target.value = ''
@@ -100,7 +108,11 @@ export function ScanPanel() {
           <button onClick={() => startMeasuring(false)}>Cancel measurement</button>
         </>}
         <h4>Build around this scan</h4>
-        <p className="hint">The scan is visual geometry. Add solid walls for robot navigation, then place catalog objects and route waypoints. Edits are shared between tabletop and life-size views.</p>
+        <label className="field" style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <input type="checkbox" checked={!!scan.blocksNav} onChange={(e) => patchScan({ blocksNav: e.target.checked })} />
+          Robot avoids this scan’s walls and furniture
+        </label>
+        <p className="hint">Anything in the scan between 15 cm and 1.6 m above its floor blocks the robot (red tiles), so it replans around the real room. Turn this off for outdoor or very noisy scans and trace walls by hand instead. Place catalog objects and route waypoints on top; edits are shared between tabletop and life-size views.</p>
         <div className="row">
           <button onClick={() => { startMeasuring(false); useWorld.getState().setTool('wall'); openScanPanel(false) }}>Trace solid walls</button>
           <button onClick={() => { startMeasuring(false); useWorld.getState().setTool('asset'); openScanPanel(false) }}>Add catalog objects</button>

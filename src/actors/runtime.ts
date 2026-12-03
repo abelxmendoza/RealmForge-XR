@@ -1,6 +1,7 @@
 import { useWorld } from '../world/store'
 import { navObstacles, WORLD, type Vec2 } from '../world/types'
 import { buildGrid, isBlocked, worldToCell, pathIsClear, type Grid } from '../nav/grid'
+import { useScanNav } from '../scan/scanNav'
 import { planPath } from '../nav/astar'
 import { withHistorySuppressed } from '../world/history'
 import { ACTOR_CATALOG, actorRadius, actorRoute, cloneActor, type Actor } from './types'
@@ -26,12 +27,14 @@ export const getActorRuntime = (id: string) => runtimes.get(id)
 const samePoint = (a: Vec2 | null, b: Vec2 | null) => a === b || !!a && !!b && a[0] === b[0] && a[1] === b[1]
 let gridCache = new Map<number, Grid>()
 let geometry = -1
+let scanGeometry = -1
 export function gridForActor(actor: Actor): Grid {
   const state = useWorld.getState()
-  if (geometry !== state.geometryVersion) { geometry = state.geometryVersion; gridCache = new Map() }
+  const scanVersion = useScanNav.getState().version
+  if (geometry !== state.geometryVersion || scanGeometry !== scanVersion) { geometry = state.geometryVersion; scanGeometry = scanVersion; gridCache = new Map() }
   const radius = actorRadius(actor)
   let grid = gridCache.get(radius)
-  if (!grid) { grid = buildGrid(navObstacles(state.objects), { inflate: radius }); gridCache.set(radius, grid) }
+  if (!grid) { grid = buildGrid(navObstacles(state.objects), { inflate: radius, blocked: useScanNav.getState().cells }); gridCache.set(radius, grid) }
   return grid
 }
 function plan(actor: Actor, runtime: ActorRuntime) {

@@ -3,6 +3,7 @@ import { useWorld } from './store'
 import { useEditor } from '../editor/settings'
 import { buildAsset, canPlaceAsset, getAsset } from './assets'
 import { buildGrid, isBlocked, worldToCell } from '../nav/grid'
+import { scanBlockedCells } from '../scan/scanNav'
 import { navObstacles, type Vec2 } from './types'
 import { planPath } from '../nav/astar'
 import { robotRuntime, startNavigation } from '../nav/navigation'
@@ -45,7 +46,7 @@ export function sendRobotToDestination(id: string): { ok: true } | { ok: false; 
   const object = world.objects[id]
   if (!object?.destinationRole) return { ok: false, error: 'That destination no longer exists.' }
   const goal: Vec2 = [object.position[0], object.position[2]]
-  const grid = buildGrid(navObstacles(world.objects))
+  const grid = buildGrid(navObstacles(world.objects), { blocked: scanBlockedCells() })
   const cell = worldToCell(grid, goal)
   if (isBlocked(grid, ...cell)) return { ok: false, error: 'Destination is obstructed. Move the marker or obstacle.' }
   startNavigation()

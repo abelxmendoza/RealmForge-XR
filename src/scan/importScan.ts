@@ -26,7 +26,10 @@ export function checkScanFile(name: string, head: Uint8Array, bytes: number): st
     return magic === 'glTF' ? null : 'This .glb file is damaged or isn’t a glTF model.'
   }
   if (lower.endsWith('.gltf')) return null
-  if (/\.(usdz|obj|fbx|ply|spz|splat|e57|las|laz)$/.test(lower)) {
+  if (/\.(spz|sog|splat)$/.test(lower)) {
+    return 'That’s a Gaussian splat. Export the mesh version as .glb instead (SpAItial Echo-3, Scaniverse and Polycam all offer a mesh export).'
+  }
+  if (/\.(usdz|obj|fbx|ply|e57|las|laz)$/.test(lower)) {
     return 'That format isn’t supported yet. Export the scan as .glb (Polycam, Scaniverse and RealityScan all offer it).'
   }
   return 'Choose a .glb scan file.'
@@ -46,7 +49,7 @@ async function parse(buffer: ArrayBuffer): Promise<THREE.Object3D> {
 }
 
 /** Every triangle of the model in its own coordinates (a sample for very large scans). */
-export function extractTriangles(root: THREE.Object3D): Float32Array {
+export function extractTriangles(root: THREE.Object3D, sample = SAMPLE_TRIANGLES): Float32Array {
   root.updateMatrixWorld(true)
   const meshes: THREE.Mesh[] = []
   let total = 0
@@ -57,7 +60,7 @@ export function extractTriangles(root: THREE.Object3D): Float32Array {
     const g = m.geometry
     total += (g.index ? g.index.count : g.attributes.position.count) / 3
   })
-  const step = Math.max(1, Math.ceil(total / SAMPLE_TRIANGLES))
+  const step = Math.max(1, Math.ceil(total / sample))
   const out = new Float32Array(Math.ceil(total / step) * 9 + 9)
   const v = new THREE.Vector3()
   let w = 0
@@ -132,6 +135,8 @@ async function readScan(file: File, { relink, targetId }: { relink: boolean; tar
           opacity: 0.85,
           visible: true,
           cutHeight: DEFAULT_CUT,
+          // Start with reality: the robot walks around the scanned walls and furniture right away.
+          blocksNav: true,
         }
   try {
     await putScanBlob(scan.id, blob)
